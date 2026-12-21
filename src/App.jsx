@@ -1,8 +1,11 @@
-import { Route, Routes } from 'react-router'
+import { Navigate, Route, Routes } from 'react-router'
 import Navbar from './components/Navbar'
 import ProtectedRoute from './components/ProtectedRoute'
 import GuestRoute from './components/GuestRoute'
-import Home from './pages/Home'
+import Books from './pages/Books'
+import BookDetail from './pages/BookDetail'
+import BookNew from './pages/BookNew'
+import BookEdit from './pages/BookEdit'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import NotFound from './pages/NotFound'
@@ -14,7 +17,11 @@ export default function App() {
       <main className="container">
         <Routes>
           <Route element={<ProtectedRoute />}>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<Navigate to="/livres" replace />} />
+            <Route path="/livres" element={<Books />} />
+            <Route path="/livres/nouveau" element={<BookNew />} />
+            <Route path="/livres/:id" element={<BookDetail />} />
+            <Route path="/livres/:id/modifier" element={<BookEdit />} />
           </Route>
           <Route element={<GuestRoute />}>
             <Route path="/login" element={<Login />} />
