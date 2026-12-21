@@ -1,6 +1,6 @@
-// Fake "backend" for the demo: users and the session live in localStorage.
-// Passwords are salted + hashed (SHA-256) so they are not stored in clear text,
-// but this is NOT real security. A real backend would replace this file.
+// Faux « backend » de démonstration : utilisateurs et session dans localStorage.
+// Les mots de passe sont salés et hachés (SHA-256), donc jamais stockés en clair,
+// mais ce n’est PAS une vraie sécurité. Un vrai backend remplacerait ce fichier.
 
 const USERS_KEY = 'library.users'
 const SESSION_KEY = 'library.session'
@@ -22,7 +22,7 @@ export async function register({ name, email, password }) {
   const cleanEmail = email.trim().toLowerCase()
   const users = readUsers()
   if (users.some((u) => u.email === cleanEmail)) {
-    throw new Error('An account with this email already exists.')
+    throw new Error('Un compte existe déjà avec cet e-mail.')
   }
   const salt = toHex(crypto.getRandomValues(new Uint8Array(16)))
   const user = {
@@ -41,8 +41,8 @@ export async function register({ name, email, password }) {
 export async function login({ email, password }) {
   const cleanEmail = email.trim().toLowerCase()
   const user = readUsers().find((u) => u.email === cleanEmail)
-  // Same message for unknown email and wrong password on purpose.
-  const invalid = new Error('Invalid email or password.')
+  // Même message pour un e-mail inconnu et un mauvais mot de passe, volontairement.
+  const invalid = new Error('E-mail ou mot de passe incorrect.')
   if (!user) throw invalid
   if ((await hashPassword(password, user.salt)) !== user.passwordHash) throw invalid
   localStorage.setItem(SESSION_KEY, JSON.stringify(publicUser(user)))

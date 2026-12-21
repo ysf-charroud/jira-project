@@ -18,10 +18,10 @@ export default function Register() {
     e.preventDefault()
     setError('')
     if (form.password.length < MIN_PASSWORD) {
-      return setError(`Password must be at least ${MIN_PASSWORD} characters.`)
+      return setError(`Le mot de passe doit contenir au moins ${MIN_PASSWORD} caractères.`)
     }
     if (form.password !== form.confirm) {
-      return setError('Passwords do not match.')
+      return setError('Les mots de passe ne correspondent pas.')
     }
     setLoading(true)
     try {
@@ -36,26 +36,26 @@ export default function Register() {
 
   return (
     <form className="card auth-form" onSubmit={submit}>
-      <h1>Create an account</h1>
+      <h1>Créer un compte</h1>
       {error && <p className="error" role="alert">{error}</p>}
       <label>
-        Full name
+        Nom complet
         <input name="name" value={form.name} onChange={update} required autoComplete="name" />
       </label>
       <label>
-        Email
+        E-mail
         <input name="email" type="email" value={form.email} onChange={update} required autoComplete="email" />
       </label>
       <label>
-        Password
+        Mot de passe
         <input name="password" type="password" value={form.password} onChange={update} required autoComplete="new-password" />
       </label>
       <label>
-        Confirm password
+        Confirmer le mot de passe
         <input name="confirm" type="password" value={form.confirm} onChange={update} required autoComplete="new-password" />
       </label>
-      <button className="btn" disabled={loading}>{loading ? 'Creating…' : 'Sign up'}</button>
-      <p className="muted">Already registered? <Link to="/login">Log in</Link></p>
+      <button className="btn" disabled={loading}>{loading ? 'Création…' : 'S’inscrire'}</button>
+      <p className="muted">Déjà inscrit ? <Link to="/login">Connectez-vous</Link></p>
     </form>
   )
 }

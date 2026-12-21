@@ -12,17 +12,17 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
-      <Link to="/" className="brand">📚 Digital Library</Link>
+      <Link to="/" className="brand">📚 Bibliothèque numérique</Link>
       <nav>
         {isAuthenticated ? (
           <>
-            <span className="muted">Hi, {user.name}</span>
-            <button className="btn btn-secondary" onClick={handleLogout}>Log out</button>
+            <span className="muted">Bonjour, {user.name}</span>
+            <button className="btn btn-secondary" onClick={handleLogout}>Se déconnecter</button>
           </>
         ) : (
           <>
-            <Link to="/login">Log in</Link>
-            <Link to="/register" className="btn">Sign up</Link>
+            <Link to="/login">Connexion</Link>
+            <Link to="/register" className="btn">Inscription</Link>
           </>
         )}
       </nav>

@@ -1,8 +1,8 @@
-# Digital Library (Jira / Scrum practice project)
+# Bibliothèque numérique (projet Jira / Scrum)
 
-Front-end only React app used to practise Jira and Scrum. There is no backend: data is kept in the browser (`localStorage`) so we have something to demo to the professor.
+Application React **front-end uniquement**, utilisée pour s'exercer à Jira et à Scrum. Il n'y a pas de backend : les données sont conservées dans le navigateur (`localStorage`) afin d'avoir quelque chose à présenter en démonstration.
 
-## Run it
+## Lancer le projet
 
 ```bash
 npm install
@@ -11,30 +11,42 @@ npm run lint
 npm run build
 ```
 
-## Stack
+## Technologies
 
 - React 19 + Vite
-- React Router (declarative mode)
-- `localStorage` as the fake database
+- React Router (mode déclaratif)
+- `localStorage` comme fausse base de données
+- Couvertures : API publique Open Library (via l'ISBN), sinon couverture SVG générée
 
-## Authentication (first feature)
+## Fonctionnalités
 
-- Sign up, log in, log out
-- Session survives a page refresh
-- Private pages redirect to `/login`, then return you to the page you wanted
-- Login and sign-up pages redirect to `/` when already signed in
+### Authentification
+- Inscription, connexion, déconnexion
+- La session survit au rechargement de la page
+- Les pages privées redirigent vers `/login`, puis ramènent à la page demandée
+- Les pages de connexion et d'inscription redirigent vers le catalogue si on est déjà connecté
 
-Code map:
+### CRUD des livres
+- **Lire** : catalogue avec recherche (titre, auteur) et filtre par genre, page de détail
+- **Créer** : formulaire d'ajout avec validation (titre, auteur, année, ISBN)
+- **Modifier** : même formulaire, pré-rempli
+- **Supprimer** : avec confirmation
+- Cinq livres d'exemple sont ajoutés au premier lancement
 
-| File | Role |
+## Plan du code
+
+| Fichier | Rôle |
 |---|---|
-| `src/services/authService.js` | Fake backend: users + session in `localStorage`, salted SHA-256 password hash |
-| `src/context/AuthContext.jsx` | `useAuth()` hook shared by all components |
-| `src/components/ProtectedRoute.jsx` | Guards private routes |
-| `src/pages/Login.jsx`, `Register.jsx` | Forms with validation and error messages |
+| `src/services/authService.js` | Faux backend : utilisateurs + session dans `localStorage`, mot de passe salé et haché (SHA-256) |
+| `src/services/bookService.js` | Faux backend des livres : `createBook`, `listBooks`, `getBook`, `updateBook`, `deleteBook` |
+| `src/context/AuthContext.jsx` | Hook `useAuth()` partagé |
+| `src/components/ProtectedRoute.jsx` | Protège les routes privées |
+| `src/components/BookForm.jsx` | Formulaire partagé ajout / modification |
+| `src/components/BookCover.jsx` | Couverture Open Library ou SVG de secours |
+| `src/pages/` | Écrans : connexion, inscription, catalogue, détail, ajout, modification |
 
-> The password hashing only avoids storing clear text. It is not real security: replace `authService.js` with API calls if a backend is ever added.
+> Le hachage des mots de passe évite seulement de les stocker en clair : ce n'est pas une vraie sécurité. Remplacer `authService.js` et `bookService.js` par des appels API si un backend est ajouté.
 
-## Branch and commit convention
+## Convention de branches et de commits
 
-`feature/<jira-key>-<short-name>` branches, merged into `main` by pull request. Put the Jira key in each commit, for example `LIB-3: add login form`.
+Branches `feature/<clé-jira>-<nom-court>`, fusionnées dans `main` par pull request. Indiquer la clé Jira dans chaque commit, par exemple `LIB-3: ajout du formulaire de connexion`.

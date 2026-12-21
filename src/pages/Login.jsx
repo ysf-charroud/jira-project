@@ -30,18 +30,18 @@ export default function Login() {
 
   return (
     <form className="card auth-form" onSubmit={submit}>
-      <h1>Log in</h1>
+      <h1>Connexion</h1>
       {error && <p className="error" role="alert">{error}</p>}
       <label>
-        Email
+        E-mail
         <input name="email" type="email" value={form.email} onChange={update} required autoComplete="email" />
       </label>
       <label>
-        Password
+        Mot de passe
         <input name="password" type="password" value={form.password} onChange={update} required autoComplete="current-password" />
       </label>
-      <button className="btn" disabled={loading}>{loading ? 'Logging in…' : 'Log in'}</button>
-      <p className="muted">No account yet? <Link to="/register">Sign up</Link></p>
+      <button className="btn" disabled={loading}>{loading ? 'Connexion…' : 'Se connecter'}</button>
+      <p className="muted">Pas encore de compte ? <Link to="/register">Inscrivez-vous</Link></p>
     </form>
   )
 }
