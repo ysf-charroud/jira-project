@@ -14,6 +14,8 @@ npm run build
 ## Technologies
 
 - React 19 + Vite
+- Tailwind CSS v4 + shadcn/ui (composants dans `src/components/ui/`, thème dans `src/index.css`)
+- Icônes lucide-react, notifications sonner
 - React Router (mode déclaratif)
 - `localStorage` comme fausse base de données
 - Couvertures : API publique Open Library (via l'ISBN), sinon couverture SVG générée
@@ -30,7 +32,7 @@ npm run build
 - **Lire** : catalogue avec recherche (titre, auteur) et filtre par genre, page de détail
 - **Créer** : formulaire d'ajout avec validation (titre, auteur, année, ISBN)
 - **Modifier** : même formulaire, pré-rempli
-- **Supprimer** : avec confirmation
+- **Supprimer** : avec fenêtre de confirmation et message de succès
 - Cinq livres d'exemple sont ajoutés au premier lancement
 
 ## Plan du code
@@ -42,6 +44,8 @@ npm run build
 | `src/context/AuthContext.jsx` | Hook `useAuth()` partagé |
 | `src/components/ProtectedRoute.jsx` | Protège les routes privées |
 | `src/components/BookForm.jsx` | Formulaire partagé ajout / modification |
+| `src/components/LinkButton.jsx` | Lien de navigation au style d’un bouton shadcn |
+| `src/components/DeleteBookButton.jsx` | Bouton « Supprimer » avec fenêtre de confirmation |
 | `src/components/BookCover.jsx` | Couverture Open Library ou SVG de secours |
 | `src/pages/` | Écrans : connexion, inscription, catalogue, détail, ajout, modification |
 

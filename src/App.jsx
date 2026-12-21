@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router'
+import { Toaster } from '@/components/ui/sonner'
 import Navbar from './components/Navbar'
 import ProtectedRoute from './components/ProtectedRoute'
 import GuestRoute from './components/GuestRoute'
@@ -14,7 +15,8 @@ export default function App() {
   return (
     <>
       <Navbar />
-      <main className="container">
+      <Toaster richColors position="top-center" />
+      <main className="mx-auto max-w-6xl px-4 py-8">
         <Routes>
           <Route element={<ProtectedRoute />}>
             <Route path="/" element={<Navigate to="/livres" replace />} />
